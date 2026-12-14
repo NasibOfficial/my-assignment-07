@@ -12,6 +12,8 @@ import {
 import Link from "next/link";
 import { signOut, useSession } from "@/lib/auth-client";
 import { usePathname } from "next/navigation";
+import { ICategory } from "@/types/type";
+
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -131,7 +133,7 @@ export default function Navbar() {
               <Link
                 key={cat.id}
                 href={`/category/${cat.slug}`}
-                title={cat.descriptionBn}
+                title={cat.description}
                 className={`flex items-center gap-1.5 text-xs sm:text-sm font-medium whitespace-nowrap py-1 transition-colors ${
                   isActive
                     ? "text-[#0d6efd] font-semibold"

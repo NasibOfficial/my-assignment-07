@@ -1,6 +1,6 @@
-import { auth } from "@/lib/auth";
+"use client";
+
 import { Label, ProgressBar } from "@heroui/react";
-import { headers } from "next/headers";
 import {
   HiOutlineUser,
   HiOutlineMail,
@@ -12,11 +12,14 @@ import {
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-const UpdateProfilepage = async () => {
-  const { user, isPending } = await auth.api.getSession({
-    headers: await headers(),
-  });
-  //   console.log(user);
+import { useSession } from "@/lib/auth-client";
+
+const UpdateProfilepage = () => {
+  const { data: session, isPending } = useSession();
+  const UpdateProfilepage = () => {
+  const { data: session, isPending } = useSession();
+  const user = session?.user;
+
   if (isPending) {
     return (
       <ProgressBar aria-label="Loading" className="w-64" value={100}>
@@ -27,6 +30,21 @@ const UpdateProfilepage = async () => {
         </ProgressBar.Track>
       </ProgressBar>
     );
+  }
+
+  if (!user) {
+    return (
+      <main className="max-w-2xl mx-auto px-4 py-16 text-center space-y-4">
+        <p className="text-slate-600">অনুগ্রহ করে আগে লগইন করুন।</p>
+        <Link
+          href="/signin"
+          className="inline-block px-5 py-2.5 bg-blue-600 text-white font-bold rounded-xl"
+        >
+          লগইন করুন
+        </Link>
+      </main>
+    );
+  }
   }
   return (
     <main className="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-8">

@@ -2,15 +2,16 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
+import { IProduct } from "@/types/type";
 
 const API = process.env.NEXT_PUBLIC_API_URL;
 
 export default function CategoryPage() {
   const params = useParams();
   const slug = params.slug as string;
-  const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState("default");
+  const [products, setProducts] = useState<IProduct[]>([]);
 
   useEffect(() => {
     async function loadData() {
@@ -59,12 +60,11 @@ export default function CategoryPage() {
     return unit;
   }
 
-  function getChange(change: any) {
+  function getChange(change: { dir: string; pct: number }) {
     if (change.dir === "up") return change.pct;
     if (change.dir === "down") return -change.pct;
     return 0;
   }
-
   return (
     <div className="bg-green-50/40">
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
@@ -106,6 +106,7 @@ export default function CategoryPage() {
           {items.map((p) => (
             <ProductCard
               key={p.id}
+              id={p.id}
               name={p.nameBn}
               unit={getUnit(p.unit)}
               price={p.today}
