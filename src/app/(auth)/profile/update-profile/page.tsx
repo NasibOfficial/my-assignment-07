@@ -16,8 +16,6 @@ import { useSession } from "@/lib/auth-client";
 
 const UpdateProfilepage = () => {
   const { data: session, isPending } = useSession();
-  const UpdateProfilepage = () => {
-  const { data: session, isPending } = useSession();
   const user = session?.user;
 
   if (isPending) {
@@ -45,7 +43,7 @@ const UpdateProfilepage = () => {
       </main>
     );
   }
-  }
+  
   return (
     <main className="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-8">
       <div>
@@ -70,26 +68,26 @@ const UpdateProfilepage = () => {
       <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-slate-100 text-center sm:text-left">
           <div className="w-20 h-20 rounded-full bg-linear-to-tr from-blue-600 to-indigo-600 text-white font-black text-3xl flex items-center justify-center shadow-md overflow-hidden">
-            {user.image ? (
+            {user?.image ? (
               <Image
                 width={300}
                 height={200}
-                src={user.image}
-                alt={user.name || "User"}
+                src={user?.image}
+                alt={user?.name || "User"}
                 className="w-full h-full object-cover"
               />
             ) : (
-              <span>{(user.name || "U")[0].toUpperCase()}</span>
+              <span>{(user?.name || "U")[0].toUpperCase()}</span>
             )}
           </div>
 
           <div className="space-y-1 flex-1">
             <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-              {user.name || "ব্যবহারকারী"}
+              {user?.name || "ব্যবহারকারী"}
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 flex items-center justify-center sm:justify-start gap-1">
               <HiOutlineMail className="w-4 h-4" />
-              <span>{user.email}</span>
+              <span>{user?.email}</span>
             </p>
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full mt-1">
               <HiOutlineShieldCheck className="w-3.5 h-3.5" />
@@ -107,7 +105,7 @@ const UpdateProfilepage = () => {
                 নাম
               </span>
               <p className="text-sm font-bold text-slate-800 mt-0.5">
-                {user.name || "নাম নেই"}
+                {user?.name || "নাম নেই"}
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
@@ -115,7 +113,7 @@ const UpdateProfilepage = () => {
                 ইমেইল (Read-only)
               </span>
               <p className="text-sm font-bold text-slate-800 mt-0.5 truncate">
-                {user.email}
+                {user?.email}
               </p>
             </div>
           </div>
@@ -132,6 +130,6 @@ const UpdateProfilepage = () => {
       </div>
     </main>
   );
-};
+}
 
 export default UpdateProfilepage;
